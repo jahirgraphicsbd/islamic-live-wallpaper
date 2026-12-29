@@ -1,0 +1,333 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #003E37;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.clock-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    background: rgba(0, 30, 25, 0.65);
+    border: 1px solid rgba(218, 180, 92, 0.55);
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Clock + Weather */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.clock-area {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.clock-area h2 {
+    font-size: 13px;
+    color: #E5C779;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+#clock {
+    font-size: clamp(30px, 8vw, 43px);
+    font-weight: bold;
+    color: #F5D98E;
+    white-space: nowrap;
+}
+
+#date {
+    color: #fff;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Weather */
+
+.weather-section {
+    width: 105px;
+    min-height: 90px;
+    background: rgba(218, 180, 92, 0.09);
+    border: 1px solid rgba(218, 180, 92, 0.3);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+
+.weather-icon {
+    color: #F5D98E;
+    font-size: 25px;
+}
+
+#weatherInfo {
+    color: #fff;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Date Row */
+
+.date-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(218, 180, 92, 0.25);
+    border-bottom: 1px solid rgba(218, 180, 92, 0.25);
+}
+
+#banglaDate,
+#hijriDate {
+    color: #E5C779;
+    font-size: 10px;
+}
+
+#languageBtn {
+    background: #B99A50;
+    color: #003E37;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Location */
+
+.location {
+    text-align: center;
+    color: #C9DCD2;
+    font-size: 10px;
+    margin: 10px 0;
+}
+
+/* Prayer Section */
+
+.prayer-section {
+    margin-top: 12px;
+}
+
+.prayer-section h3 {
+    color: #E5C779;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Prayer Grid */
+
+#prayerTimes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.prayer-item {
+    background: rgba(218, 180, 92, 0.08);
+    border: 1px solid rgba(218, 180, 92, 0.25);
+    border-radius: 11px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.gold-icon {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: #E5C779;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.prayer-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.prayer-details span:first-child {
+    color: #fff;
+}
+
+.prayer-details span:last-child {
+    color: #F5D98E;
+    font-weight: bold;
+    white-space: nowrap;
+    font-size: 10px;
+}
+
+/* Countdown */
+
+.countdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 10px;
+    background: rgba(218, 180, 92, 0.09);
+    border: 1px solid rgba(218, 180, 92, 0.3);
+    border-radius: 12px;
+}
+
+#nextPrayer {
+    color: #E5C779;
+    font-size: 11px;
+}
+
+#countdown {
+    color: #F5D98E;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Small Screen */
+
+@media (max-width: 360px) {
+
+    .clock-container {
+        padding: 14px 10px;
+    }
+
+    .weather-section {
+        width: 85px;
+    }
+
+    #clock {
+        font-size: 29px;
+    }
+
+    #banglaDate,
+    #hijriDate {
+        font-size: 9px;
+    }
+
+    .prayer-item {
+        padding: 8px 3px;
+    }
+}
+
+/* Live Weather Details */
+
+.weather-temperature {
+    color: #F5D98E;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.weather-condition {
+    color: #FFFFFF;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.weather-details {
+    color: #E5C779;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+/* Sehri and Iftar */
+
+.sehri-iftar-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.sehri-iftar-card {
+    background: rgba(218, 180, 92, 0.09);
+    border: 1px solid rgba(218, 180, 92, 0.35);
+    border-radius: 12px;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.sehri-iftar-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+#sehriTitle,
+#iftarTitle {
+    color: #E5C779;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+#sehriTime,
+#iftarTime {
+    color: #F5D98E;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Extra Features */
+
+.extra-feature {
+    margin-top: 12px;
+}
+
+.feature-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px;
+
+    background: rgba(218, 180, 92, 0.10);
+    border: 1px solid rgba(218, 180, 92, 0.4);
+    border-radius: 12px;
+
+    color: #E5C779;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.feature-button:hover {
+    background: rgba(218, 180, 92, 0.20);
+}

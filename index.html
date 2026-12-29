@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Live Clock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="clock-container">
+
+        <header class="dashboard-header">
+
+            <div class="clock-area">
+                <h2>MD. JAHIRUL ISLAM</h2>
+                <div id="clock">00:00:00</div>
+                <div id="date">Loading Date...</div>
+            </div>
+
+            <div class="weather-section">
+                <div class="weather-icon">☀</div>
+                <div id="weatherInfo">
+                    আবহাওয়া লোড হচ্ছে...
+                </div>
+            </div>
+
+        </header>
+
+        <div class="date-row">
+
+            <div id="banglaDate">
+                বাংলা তারিখ লোড হচ্ছে...
+            </div>
+
+            <div id="hijriDate">
+                হিজরি তারিখ লোড হচ্ছে...
+            </div>
+
+            <button id="languageBtn" onclick="toggleLanguage()">
+                English
+            </button>
+
+        </div>
+
+        <div class="location">
+            📍 Shariatpur, Bangladesh
+        </div>
+
+        <section class="prayer-section">
+
+            <h3>নামাজের সময়সূচি</h3>
+
+            <div id="prayerTimes">
+                নামাজের সময় লোড হচ্ছে...
+            </div>
+
+            <div class="countdown-row">
+
+                <div id="nextPrayer">
+                    পরবর্তী নামাজ: অপেক্ষা করুন...
+                </div>
+
+                <div id="countdown">
+                    00:00:00
+                </div>
+
+            </div>
+
+            <!-- Sehri and Iftar Section -->
+
+            <div class="sehri-iftar-section">
+
+                <div class="sehri-iftar-card">
+                    <div class="sehri-iftar-icon">🌙</div>
+                    <div id="sehriTitle">সেহরির শেষ সময়</div>
+                    <div id="sehriTime">--:--</div>
+                </div>
+
+                <div class="sehri-iftar-card">
+                    <div class="sehri-iftar-icon">🌅</div>
+                    <div id="iftarTitle">ইফতারের সময়</div>
+                    <div id="iftarTime">--:--</div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Prohibited Prayer Times Button -->
+
+        <div class="extra-feature">
+
+            <a href="prohibited.html" class="feature-button">
+                <span>⏱</span>
+                <span>নিষিদ্ধ নামাজের সময়</span>
+                <span>›</span>
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
