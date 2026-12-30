@@ -46,7 +46,6 @@ public class IslamicWallpaperService extends WallpaperService {
         @Override
         public void onVisibilityChanged(boolean isVisible) {
             visible = isVisible;
-
             handler.removeCallbacks(drawRunnable);
 
             if (visible) {
@@ -88,8 +87,6 @@ public class IslamicWallpaperService extends WallpaperService {
                 int width = canvas.getWidth();
                 int height = canvas.getHeight();
 
-                canvas.drawColor(Color.rgb(0, 62, 55));
-
                 SharedPreferences preferences =
                         getSharedPreferences(
                                 "WallpaperSettings",
@@ -99,6 +96,9 @@ public class IslamicWallpaperService extends WallpaperService {
                 String language =
                         preferences.getString("language", "en");
 
+                int theme =
+                        preferences.getInt("theme", 0);
+
                 Locale locale;
 
                 if (language.equals("bn")) {
@@ -107,11 +107,59 @@ public class IslamicWallpaperService extends WallpaperService {
                     locale = Locale.ENGLISH;
                 }
 
+                // Color themes
+
+                int backgroundColor;
+                int textColor;
+
+                switch (theme) {
+
+                    case 1:
+                        // Cream + Black
+                        backgroundColor = Color.rgb(242, 232, 213);
+                        textColor = Color.rgb(23, 23, 23);
+                        break;
+
+                    case 2:
+                        // Light Pink + Navy Blue
+                        backgroundColor = Color.rgb(245, 220, 229);
+                        textColor = Color.rgb(23, 43, 77);
+                        break;
+
+                    case 3:
+                        // Navy Blue + Gold
+                        backgroundColor = Color.rgb(23, 43, 77);
+                        textColor = Color.rgb(232, 201, 120);
+                        break;
+
+                    case 4:
+                        // Matte Black + Silver
+                        backgroundColor = Color.rgb(40, 40, 40);
+                        textColor = Color.rgb(232, 232, 232);
+                        break;
+
+                    case 5:
+                        // Sage Green + Dark Olive
+                        backgroundColor = Color.rgb(230, 232, 220);
+                        textColor = Color.rgb(82, 96, 68);
+                        break;
+
+                    default:
+                        // Emerald Green + Gold
+                        backgroundColor = Color.rgb(0, 62, 55);
+                        textColor = Color.rgb(212, 175, 55);
+                        break;
+                }
+
+                canvas.drawColor(backgroundColor);
+
                 Date now = new Date();
 
-                // Clock
-                paint.setColor(Color.rgb(212, 175, 55));
+                // Digital clock
+
+                paint.setColor(textColor);
                 paint.setTextAlign(Paint.Align.CENTER);
+
                 paint.setTypeface(
                         Typeface.create(
                                 "sans-serif-light",
@@ -134,6 +182,7 @@ public class IslamicWallpaperService extends WallpaperService {
                 );
 
                 // Date
+
                 paint.setTextSize(width * 0.045f);
 
                 String date = new SimpleDateFormat(
@@ -148,7 +197,8 @@ public class IslamicWallpaperService extends WallpaperService {
                         paint
                 );
 
-                // Arabic Bismillah
+                // Bismillah
+
                 paint.setTextSize(width * 0.055f);
 
                 paint.setTypeface(
