@@ -38,6 +38,78 @@ public class IslamicWallpaperService extends WallpaperService {
   String tm(String k,boolean b){try{String[] a=raw(k).split(":");int h=Integer.parseInt(a[0]),m=Integer.parseInt(a[1].substring(0,2)),h12=h%12;if(h12==0)h12=12;String s=String.format(Locale.US,"%02d:%02d %s",h12,m,h>=12?"PM":"AM");return b?s.replace("0","০").replace("1","১").replace("2","২").replace("3","৩").replace("4","৪").replace("5","৫").replace("6","৬").replace("7","৭").replace("8","৮").replace("9","৯"):s;}catch(Exception e){return "--:--";}}
   String[] next(boolean b){String[] k={"Fajr","Dhuhr","Asr","Maghrib","Isha"},bnN={"ফজর","যোহর","আসর","মাগরিব","ইশা"};long now=System.currentTimeMillis(),best=Long.MAX_VALUE;int ix=0;Calendar c=Calendar.getInstance();for(int i=0;i<k.length;i++)try{String[] a=raw(k[i]).split(":");c.setTimeInMillis(now);c.set(Calendar.HOUR_OF_DAY,Integer.parseInt(a[0]));c.set(Calendar.MINUTE,Integer.parseInt(a[1].substring(0,2)));c.set(Calendar.SECOND,0);long z=c.getTimeInMillis();if(z>now&&z<best){best=z;ix=i;}}catch(Exception ignored){}if(best==Long.MAX_VALUE){try{String[] a=raw("Fajr").split(":");c.setTimeInMillis(now);c.add(Calendar.DAY_OF_YEAR,1);c.set(Calendar.HOUR_OF_DAY,Integer.parseInt(a[0]));c.set(Calendar.MINUTE,Integer.parseInt(a[1].substring(0,2)));best=c.getTimeInMillis();}catch(Exception e){best=now+3600000;}}long d=Math.max(0,(best-now)/1000);String countdown=String.format(Locale.US,"%02d:%02d:%02d",d/3600,(d%3600)/60,d%60);return new String[]{b?bnN[ix]:k[ix],b?bn(Integer.parseInt(String.format(Locale.US,"%02d",d/3600)))+":"+bn(Integer.parseInt(String.format(Locale.US,"%02d",(d%3600)/60)))+":"+bn(Integer.parseInt(String.format(Locale.US,"%02d",d%60))):countdown};}
   void text(Canvas c,String s,float x,float y,float z,int color,boolean bold){p.setColor(color);p.setTextAlign(Paint.Align.CENTER);p.setTextSize(z);p.setTypeface(Typeface.create(bold?"sans-serif-medium":"sans-serif",0));c.drawText(s,x,y,p);}
-  void draw(){SurfaceHolder sh=getSurfaceHolder();Canvas c=null;try{c=sh.lockCanvas();if(c==null)return;int w=c.getWidth(),h=c.getHeight();SharedPreferences sp=getSharedPreferences("WallpaperSettings",MODE_PRIVATE);boolean b=sp.getString("language","bn").equals("bn");int th=Math.max(0,Math.min(5,sp.getInt("theme",0)));int[][] co={{0xFF003E37,0xFFD4AF37,0xFFE1DCC3},{0xFFF2E8D5,0xFF171717,0xFF5A5041},{0xFFF5DCE5,0xFF172B4D,0xFF50465A},{0xFF172B4D,0xFFE8C978,0xFFCDD2E1},{0xFF282828,0xFFE8E8E8,0xFFB4B4B4},{0xFFE6E8DC,0xFF526044,0xFF646955}};c.drawColor(co[th][0]);float x=w/2f,s=Math.min(w/400f,h/850f);Date n=new Date();Locale loc=b?new Locale("bn","BD"):Locale.ENGLISH;text(c,"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",x,h*.19f,21*s,co[th][1],false);text(c,new SimpleDateFormat("hh:mm:ss a",loc).format(n),x,h*.30f,47*s,co[th][1],false);text(c,new SimpleDateFormat("EEEE, dd MMMM yyyy",loc).format(n),x,h*.345f,13*s,co[th][2],false);text(c,bd(n),x,h*.385f,15*s,co[th][1],true);text(c,b?hijriBn:hijriEn,x,h*.42f,14*s,co[th][2],false);p.setColor(co[th][1]);p.setStrokeWidth(s);c.drawLine(w*.12f,h*.45f,w*.88f,h*.45f,p);String[] k={"Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"},bnN={"ফজর","সূর্যোদয়","যোহর","আসর","মাগরিব","ইশা"};for(int i=0;i<6;i++){float xx=w*(i%2==0?.30f:.70f),yy=h*(.50f+(i/2)*.065f);text(c,b?bnN[i]:k[i],xx,yy,14*s,co[th][2],true);text(c,tm(k[i],b),xx,yy+19*s,14*s,co[th][1],false);}String[] nx=next(b);text(c,(b?"পরবর্তী নামাজ: ":"Next Prayer: ")+nx[0],x,h*.72f,15*s,co[th][1],true);text(c,(b?"বাকি সময়: ":"Time remaining: ")+nx[1],x,h*.755f,17*s,co[th][1],false);text(c,(b?"সেহরির শেষ: ":"Sehri ends: ")+tm("Fajr",b)+"   "+(b?"ইফতার: ":"Iftar: ")+tm("Maghrib",b),x,h*.81f,12*s,co[th][2],false);text(c,b?weatherBn:weatherEn,x,h*.87f,11*s,co[th][1],false);text(c,b?"শরীয়তপুর, বাংলাদেশ":"Shariatpur, Bangladesh",x,h*.92f,10*s,co[th][2],false);}catch(Exception e){e.printStackTrace();}finally{if(c!=null)sh.unlockCanvasAndPost(c);}}
+  void rr(Canvas c,float l,float t,float r,float b,float rad,int color,boolean stroke){
+   p.setColor(color);p.setStyle(stroke?Paint.Style.STROKE:Paint.Style.FILL);p.setStrokeWidth(1.1f);c.drawRoundRect(l,t,r,b,rad,rad,p);p.setStyle(Paint.Style.FILL);
+  }
+  void leftText(Canvas c,String s,float x,float y,float z,int color,boolean bold){
+   p.setColor(color);p.setTextAlign(Paint.Align.LEFT);p.setTextSize(z);p.setTypeface(Typeface.create(bold?"sans-serif-medium":"sans-serif",0));c.drawText(s,x,y,p);
+  }
+  void draw(){
+   SurfaceHolder sh=getSurfaceHolder();Canvas c=null;
+   try{
+    c=sh.lockCanvas();if(c==null)return;
+    int w=c.getWidth(),h=c.getHeight();
+    SharedPreferences sp=getSharedPreferences("WallpaperSettings",MODE_PRIVATE);
+    boolean b=sp.getString("language","bn").equals("bn");
+    int th=Math.max(0,Math.min(5,sp.getInt("theme",0)));
+    int[][] co={{0xFF003E37,0xFFD4AF37,0xFFE1DCC3},{0xFFF2E8D5,0xFF171717,0xFF5A5041},{0xFFF5DCE5,0xFF172B4D,0xFF50465A},{0xFF172B4D,0xFFE8C978,0xFFCDD2E1},{0xFF282828,0xFFE8E8E8,0xFFB4B4B4},{0xFFE6E8DC,0xFF526044,0xFF646955}};
+    int bg=co[th][0],gold=co[th][1],light=co[th][2];
+    c.drawColor(bg);
+    float margin=Math.max(18f,w*.045f),cw=w-2*margin,ch=cw*1.48f;
+    float maxH=h*.88f;if(ch>maxH){ch=maxH;cw=ch/1.48f;}
+    float l=(w-cw)/2f,t=(h-ch)/2f,r=l+cw,bot=t+ch;
+    float u=cw/360f,rad=14*u;
+    int panel=th==0?0xFF07372F:(th==1?0xFFF8F1E4:(th==2?0xFFF9E7ED:(th==3?0xFF203653:(th==4?0xFF333333:0xFFEDF0E5))));
+    int tile=th==0?0xFF123F35:(th==1?0xFFEDE2CF:(th==2?0xFFF2D8E2:(th==3?0xFF293F5C:(th==4?0xFF3B3B3B:0xFFDDE3D3))));
+    rr(c,l,t,r,bot,rad,panel,true);
+    Date now=new Date();Locale loc=b?new Locale("bn","BD"):Locale.ENGLISH;
+    float pad=16*u,innerL=l+pad,innerR=r-pad;
+    leftText(c,b?"এম.ডি. জাহিরুল ইসলাম":"MD. JAHIRUL ISLAM",innerL,t+36*u,10*u,light,true);
+    float wx=innerR-78*u,wy=t+16*u;
+    rr(c,wx,wy,innerR,wy+98*u,9*u,tile,true);
+    text(c,"☀",wx+39*u,wy+24*u,17*u,gold,true);
+    text(c,weatherBn.contains("°C")?weatherBn.substring(weatherBn.indexOf("°C")-2,weatherBn.indexOf("°C")+2):"--°C",wx+39*u,wy+51*u,15*u,light,true);
+    String weatherShort=b?weatherBn:weatherEn;
+    text(c,weatherShort.length()>23?weatherShort.substring(0,23):weatherShort,wx+39*u,wy+68*u,6.5f*u,light,false);
+    text(c,b?"শরীয়তপুর":"Shariatpur",wx+39*u,wy+82*u,7*u,gold,false);
+    String clock=new SimpleDateFormat("hh:mm:ss a",loc).format(now);
+    leftText(c,clock,innerL,t+84*u,29*u,gold,true);
+    leftText(c,new SimpleDateFormat("EEEE, dd MMMM yyyy",loc).format(now),innerL,t+105*u,9*u,light,false);
+    float rowY=t+139*u;
+    leftText(c,bd(now),innerL,rowY,9*u,gold,true);
+    p.setTextAlign(Paint.Align.RIGHT);p.setTextSize(8*u);p.setTypeface(Typeface.create("sans-serif",0));p.setColor(light);
+    c.drawText(b?hijriBn:hijriEn,innerR,rowY,p);
+    p.setColor(gold);p.setStrokeWidth(.7f*u);c.drawLine(innerL,rowY+13*u,innerR,rowY+13*u,p);
+    text(c,b?"শরীয়তপুর, বাংলাদেশ":"Shariatpur, Bangladesh",w/2f,rowY+30*u,7*u,light,false);
+    text(c,b?"নামাজের সময়সূচি":"PRAYER TIMES",w/2f,rowY+52*u,10*u,gold,true);
+    String[] keys={"Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"};
+    String[] bnNames={"ফজর","সূর্যোদয়","যোহর","আসর","মাগরিব","ইশা"};
+    float gap=7*u,gridTop=rowY+64*u,cellW=(cw-2*pad-gap*2)/3f,cellH=67*u;
+    for(int i=0;i<6;i++){
+     int col=i%3,row=i/3;float x=innerL+col*(cellW+gap),y=gridTop+row*(cellH+6*u);
+     rr(c,x,y,x+cellW,y+cellH,8*u,tile,true);
+     text(c,new String[]{"☀","☼","☀","☀","☾","☾"}[i],x+cellW/2,y+22*u,14*u,gold,false);
+     text(c,b?bnNames[i]:keys[i],x+cellW/2,y+42*u,8*u,light,true);
+     text(c,tm(keys[i],b),x+cellW/2,y+56*u,8*u,gold,true);
+    }
+    float nextY=gridTop+2*(cellH+6*u)+5*u;
+    String[] nx=next(b);
+    rr(c,innerL,nextY,innerR,nextY+34*u,7*u,tile,true);
+    leftText(c,b?"পরবর্তী নামাজ: "+nx[0]:"Next prayer: "+nx[0],innerL+9*u,nextY+22*u,8*u,gold,true);
+    p.setTextAlign(Paint.Align.RIGHT);p.setTextSize(12*u);p.setTypeface(Typeface.create("sans-serif-medium",0));p.setColor(light);c.drawText(nx[1],innerR-9*u,nextY+23*u,p);
+    float boxY=nextY+44*u,boxGap=8*u,boxW=(cw-2*pad-boxGap)/2f,boxH=76*u;
+    rr(c,innerL,boxY,innerL+boxW,boxY+boxH,8*u,tile,true);
+    rr(c,innerL+boxW+boxGap,boxY,innerR,boxY+boxH,8*u,tile,true);
+    text(c,"☾",innerL+boxW/2,boxY+28*u,17*u,gold,true);
+    text(c,b?"সেহরির শেষ সময়":"SEHRI ENDS",innerL+boxW/2,boxY+48*u,8*u,light,true);
+    text(c,tm("Fajr",b),innerL+boxW/2,boxY+65*u,10*u,gold,true);
+    float ix=innerL+boxW+boxGap;
+    text(c,"🌅",ix+boxW/2,boxY+28*u,16*u,gold,true);
+    text(c,b?"ইফতারের সময়":"IFTAR TIME",ix+boxW/2,boxY+48*u,8*u,light,true);
+    text(c,tm("Maghrib",b),ix+boxW/2,boxY+65*u,10*u,gold,true);
+    text(c,b?"শরীয়তপুর, বাংলাদেশ":"Shariatpur, Bangladesh",w/2f,bot-15*u,7*u,light,false);
+   }catch(Exception e){e.printStackTrace();}
+   finally{if(c!=null)sh.unlockCanvasAndPost(c);}
+  }
  }
 }
