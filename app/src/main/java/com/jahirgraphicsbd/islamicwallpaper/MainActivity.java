@@ -10,12 +10,13 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.EditText;
 import android.view.Gravity;
 import android.graphics.Color;
 
 public class MainActivity extends Activity {
     private SharedPreferences preferences;
-    private Button languageButton, themeButton, prohibitedButton;
+    private Button languageButton, themeButton, prohibitedButton, nameButton;
     private final String[] themeNames = {
         "Emerald Green + Gold", "Cream + Black", "Light Pink + Navy Blue",
         "Navy Blue + Gold", "Matte Black + Silver", "Sage Green + Dark Olive"
@@ -49,6 +50,10 @@ public class MainActivity extends Activity {
         updateThemeButton();
         themeButton.setOnClickListener(v -> showThemeDialog());
 
+        nameButton = new Button(this);
+        updateNameButton();
+        nameButton.setOnClickListener(v -> showNameDialog());
+
         prohibitedButton = new Button(this);
         updateProhibitedButton();
         prohibitedButton.setOnClickListener(v ->
@@ -66,11 +71,32 @@ public class MainActivity extends Activity {
         layout.addView(title);
         layout.addView(languageButton);
         layout.addView(themeButton);
+        layout.addView(nameButton);
         layout.addView(prohibitedButton);
         layout.addView(wallpaperButton);
         setContentView(layout);
     }
 
+    private void updateNameButton() {
+        String name = preferences.getString("owner_name", "MD. JAHIRUL ISLAM");
+        nameButton.setText("Change Display Name: " + name);
+    }
+    private void showNameDialog() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(preferences.getString("owner_name", "MD. JAHIRUL ISLAM"));
+        input.setSelection(input.getText().length());
+        new AlertDialog.Builder(this).setTitle("Wallpaper Display Name")
+                .setMessage("Enter the name to show at the top of your wallpaper.")
+                .setView(input)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    String name = input.getText().toString().trim();
+                    if (!name.isEmpty()) {
+                        preferences.edit().putString("owner_name", name).apply();
+                        updateNameButton();
+                    }
+                }).setNegativeButton("Cancel", null).show();
+    }
     private void updateLanguageButton() {
         languageButton.setText(preferences.getString("language", "en").equals("bn")
                 ? "ভাষা পরিবর্তন করুন: বাংলা" : "Change Language: English");
