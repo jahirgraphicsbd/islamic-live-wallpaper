@@ -1,3 +1,4 @@
+
 package com.jahirgraphicsbd.islamicwallpaper;
 
 import android.service.wallpaper.WallpaperService;
@@ -8,6 +9,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
+import android.content.SharedPreferences;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -22,8 +24,12 @@ public class IslamicWallpaperService extends WallpaperService {
 
     private class ClockEngine extends Engine {
 
-        private final Handler handler = new Handler(Looper.getMainLooper());
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Handler handler =
+                new Handler(Looper.getMainLooper());
+
+        private final Paint paint =
+                new Paint(Paint.ANTI_ALIAS_FLAG);
+
         private boolean visible = false;
 
         private final Runnable drawRunnable = new Runnable() {
@@ -54,6 +60,7 @@ public class IslamicWallpaperService extends WallpaperService {
                 int format,
                 int width,
                 int height) {
+
             super.onSurfaceChanged(holder, format, width, height);
 
             if (visible) {
@@ -83,16 +90,41 @@ public class IslamicWallpaperService extends WallpaperService {
 
                 canvas.drawColor(Color.rgb(0, 62, 55));
 
+                SharedPreferences preferences =
+                        getSharedPreferences(
+                                "WallpaperSettings",
+                                MODE_PRIVATE
+                        );
+
+                String language =
+                        preferences.getString("language", "en");
+
+                Locale locale;
+
+                if (language.equals("bn")) {
+                    locale = new Locale("bn", "BD");
+                } else {
+                    locale = Locale.ENGLISH;
+                }
+
+                Date now = new Date();
+
+                // Clock
                 paint.setColor(Color.rgb(212, 175, 55));
                 paint.setTextAlign(Paint.Align.CENTER);
-                paint.setTypeface(Typeface.create(
-                        "sans-serif-light", Typeface.NORMAL));
+                paint.setTypeface(
+                        Typeface.create(
+                                "sans-serif-light",
+                                Typeface.NORMAL
+                        )
+                );
 
                 paint.setTextSize(width * 0.15f);
 
                 String time = new SimpleDateFormat(
-                        "hh:mm:ss a", Locale.ENGLISH
-                ).format(new Date());
+                        "hh:mm:ss a",
+                        locale
+                ).format(now);
 
                 canvas.drawText(
                         time,
@@ -101,11 +133,13 @@ public class IslamicWallpaperService extends WallpaperService {
                         paint
                 );
 
+                // Date
                 paint.setTextSize(width * 0.045f);
 
                 String date = new SimpleDateFormat(
-                        "EEEE, dd MMMM yyyy", Locale.ENGLISH
-                ).format(new Date());
+                        "EEEE, dd MMMM yyyy",
+                        locale
+                ).format(now);
 
                 canvas.drawText(
                         date,
@@ -114,7 +148,15 @@ public class IslamicWallpaperService extends WallpaperService {
                         paint
                 );
 
+                // Arabic Bismillah
                 paint.setTextSize(width * 0.055f);
+
+                paint.setTypeface(
+                        Typeface.create(
+                                "sans-serif",
+                                Typeface.NORMAL
+                        )
+                );
 
                 canvas.drawText(
                         "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
