@@ -1,4 +1,3 @@
-
 package com.jahirgraphicsbd.islamicwallpaper;
 
 import android.app.Activity;
@@ -11,34 +10,20 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.view.ViewGroup;
-import android.graphics.Color;
 import android.view.Gravity;
+import android.graphics.Color;
 
 public class MainActivity extends Activity {
-
     private SharedPreferences preferences;
-    private Button languageButton;
-    private Button themeButton;
-
+    private Button languageButton, themeButton, prohibitedButton;
     private final String[] themeNames = {
-            "Emerald Green + Gold",
-            "Cream + Black",
-            "Light Pink + Navy Blue",
-            "Navy Blue + Gold",
-            "Matte Black + Silver",
-            "Sage Green + Dark Olive"
+        "Emerald Green + Gold", "Cream + Black", "Light Pink + Navy Blue",
+        "Navy Blue + Gold", "Matte Black + Silver", "Sage Green + Dark Olive"
     };
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        preferences = getSharedPreferences(
-                "WallpaperSettings",
-                MODE_PRIVATE
-        );
-
+        preferences = getSharedPreferences("WallpaperSettings", MODE_PRIVATE);
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setGravity(Gravity.CENTER);
@@ -53,109 +38,58 @@ public class MainActivity extends Activity {
 
         languageButton = new Button(this);
         updateLanguageButton();
-
         languageButton.setOnClickListener(v -> {
-            String current = preferences.getString("language", "en");
-            String next = current.equals("en") ? "bn" : "en";
-
-            preferences.edit()
-                    .putString("language", next)
-                    .apply();
-
+            String next = preferences.getString("language", "en").equals("en") ? "bn" : "en";
+            preferences.edit().putString("language", next).apply();
             updateLanguageButton();
+            updateProhibitedButton();
         });
 
         themeButton = new Button(this);
         updateThemeButton();
-
         themeButton.setOnClickListener(v -> showThemeDialog());
+
+        prohibitedButton = new Button(this);
+        updateProhibitedButton();
+        prohibitedButton.setOnClickListener(v ->
+                startActivity(new Intent(this, ProhibitedTimesActivity.class)));
 
         Button wallpaperButton = new Button(this);
         wallpaperButton.setText("Set Live Wallpaper");
-
         wallpaperButton.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER
-            );
-
-            intent.putExtra(
-                    WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-                    new ComponentName(
-                            this,
-                            IslamicWallpaperService.class
-                    )
-            );
-
+            Intent intent = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
+            intent.putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                    new ComponentName(this, IslamicWallpaperService.class));
             startActivity(intent);
         });
 
         layout.addView(title);
-
-        layout.addView(languageButton,
-                new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                ));
-
-        layout.addView(themeButton,
-                new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                ));
-
-        layout.addView(wallpaperButton,
-                new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                ));
-
+        layout.addView(languageButton);
+        layout.addView(themeButton);
+        layout.addView(prohibitedButton);
+        layout.addView(wallpaperButton);
         setContentView(layout);
     }
 
     private void updateLanguageButton() {
-        String language = preferences.getString("language", "en");
-
-        if (language.equals("bn")) {
-            languageButton.setText("ভাষা পরিবর্তন করুন: বাংলা");
-        } else {
-            languageButton.setText("Change Language: English");
-        }
+        languageButton.setText(preferences.getString("language", "en").equals("bn")
+                ? "ভাষা পরিবর্তন করুন: বাংলা" : "Change Language: English");
     }
-
+    private void updateProhibitedButton() {
+        prohibitedButton.setText(preferences.getString("language", "en").equals("bn")
+                ? "নামাজের নিষিদ্ধ সময়" : "Prohibited Prayer Times");
+    }
     private void updateThemeButton() {
-        int selectedTheme = preferences.getInt("theme", 0);
-
-        themeButton.setText(
-                "Change Color Theme: " + themeNames[selectedTheme]
-        );
+        int selected = Math.max(0, Math.min(5, preferences.getInt("theme", 0)));
+        themeButton.setText("Change Color Theme: " + themeNames[selected]);
     }
-
     private void showThemeDialog() {
-
-        int selectedTheme = preferences.getInt("theme", 0);
-
-        AlertDialog.Builder builder =
-                new AlertDialog.Builder(this);
-
-        builder.setTitle("Choose Color Theme");
-
-        builder.setSingleChoiceItems(
-                themeNames,
-                selectedTheme,
-                (dialog, which) -> {
-
-                    preferences.edit()
-                            .putInt("theme", which)
-                            .apply();
-
+        int selected = Math.max(0, Math.min(5, preferences.getInt("theme", 0)));
+        new AlertDialog.Builder(this).setTitle("Choose Color Theme")
+                .setSingleChoiceItems(themeNames, selected, (dialog, which) -> {
+                    preferences.edit().putInt("theme", which).apply();
                     updateThemeButton();
-
                     dialog.dismiss();
-                }
-        );
-
-        builder.setNegativeButton("Cancel", null);
-
-        builder.show();
+                }).setNegativeButton("Cancel", null).show();
     }
 }
