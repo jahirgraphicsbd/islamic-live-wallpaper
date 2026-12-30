@@ -2,6 +2,7 @@
 package com.jahirgraphicsbd.islamicwallpaper;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.WallpaperManager;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -18,12 +19,25 @@ public class MainActivity extends Activity {
 
     private SharedPreferences preferences;
     private Button languageButton;
+    private Button themeButton;
+
+    private final String[] themeNames = {
+            "Emerald Green + Gold",
+            "Cream + Black",
+            "Light Pink + Navy Blue",
+            "Navy Blue + Gold",
+            "Matte Black + Silver",
+            "Sage Green + Dark Olive"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        preferences = getSharedPreferences("WallpaperSettings", MODE_PRIVATE);
+        preferences = getSharedPreferences(
+                "WallpaperSettings",
+                MODE_PRIVATE
+        );
 
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -50,6 +64,11 @@ public class MainActivity extends Activity {
 
             updateLanguageButton();
         });
+
+        themeButton = new Button(this);
+        updateThemeButton();
+
+        themeButton.setOnClickListener(v -> showThemeDialog());
 
         Button wallpaperButton = new Button(this);
         wallpaperButton.setText("Set Live Wallpaper");
@@ -78,6 +97,12 @@ public class MainActivity extends Activity {
                         ViewGroup.LayoutParams.WRAP_CONTENT
                 ));
 
+        layout.addView(themeButton,
+                new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                ));
+
         layout.addView(wallpaperButton,
                 new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -95,5 +120,42 @@ public class MainActivity extends Activity {
         } else {
             languageButton.setText("Change Language: English");
         }
+    }
+
+    private void updateThemeButton() {
+        int selectedTheme = preferences.getInt("theme", 0);
+
+        themeButton.setText(
+                "Change Color Theme: " + themeNames[selectedTheme]
+        );
+    }
+
+    private void showThemeDialog() {
+
+        int selectedTheme = preferences.getInt("theme", 0);
+
+        AlertDialog.Builder builder =
+                new AlertDialog.Builder(this);
+
+        builder.setTitle("Choose Color Theme");
+
+        builder.setSingleChoiceItems(
+                themeNames,
+                selectedTheme,
+                (dialog, which) -> {
+
+                    preferences.edit()
+                            .putInt("theme", which)
+                            .apply();
+
+                    updateThemeButton();
+
+                    dialog.dismiss();
+                }
+        );
+
+        builder.setNegativeButton("Cancel", null);
+
+        builder.show();
     }
 }
